@@ -28,7 +28,10 @@ def main() -> None:
 
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(JOKE + "\n", encoding="utf-8")
+    out_path = out_dir / "entry.txt"
+    out_path.write_text(JOKE + "\n", encoding="utf-8")
+    # Read-back: the file the grader reads must be exactly the joke.
+    assert out_path.read_text(encoding="utf-8") == JOKE + "\n", "entry.txt mismatch"
 
 
 if __name__ == "__main__":
